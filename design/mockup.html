@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>핫릴 화면 시안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 레이아웃: 순위 숫자가 주인공. 밝은 종이색 바탕에 남색 잉크, 뜨거운 자홍 한 가지만 강조 */
+:root{
+  --paper:#F3F4F8; --card:#FFFFFF; --ink:#141833; --sub:#6B7090; --line:#E1E3EC;
+  --hot:#E8175D; --hot-soft:#FDE3EC; --up:#0E9F6E;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --body:"Noto Sans KR","Noto Sans CJK KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.screen{display:none;width:360px;height:780px;flex-direction:column;overflow:hidden;position:relative;background:var(--paper)}
+.screen.on{display:flex}
+.status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:700;flex:none}
+.status i{display:inline-block;width:16px;height:9px;border:1.5px solid var(--ink);border-radius:3px;position:relative}
+.status i::after{content:"";position:absolute;inset:1px 4px 1px 1px;background:var(--ink);border-radius:1px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 10px;flex:none}
+.logo{font-family:var(--display);font-size:26px;letter-spacing:-.5px}
+.logo b{color:var(--hot);font-weight:400}
+.iconbtn{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.iconbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;padding:0 18px 12px;overflow:hidden;flex:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;background:var(--card);font-weight:500;font-size:13px;color:var(--sub)}
+.chip.on{background:var(--ink);color:#fff;font-weight:700}
+.body{flex:1;overflow:hidden;padding:0 18px;display:flex;flex-direction:column;gap:12px}
+.eyebrow{display:flex;justify-content:space-between;align-items:baseline}
+.eyebrow h2{font-size:17px;font-weight:900;letter-spacing:-.3px}
+.eyebrow span{font-size:12px;color:var(--sub)}
+/* 썸네일: 실제 영상 대신 색면 */
+.th{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b))}
+.th::before{content:"";position:absolute;width:140%;height:60%;left:-20%;bottom:-25%;border-radius:50%;background:rgba(255,255,255,.16)}
+.th::after{content:"";position:absolute;width:55%;aspect-ratio:1;right:-12%;top:-10%;border-radius:50%;background:rgba(0,0,0,.12)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2}
+.play::after{content:"";border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.c1{--a:#FF8A4C;--b:#E8175D}.c2{--a:#3BC9DB;--b:#3B5BDB}.c3{--a:#FFD43B;--b:#F76707}.c4{--a:#B197FC;--b:#5F3DC4}
+.c5{--a:#63E6BE;--b:#087F5B}.c6{--a:#FFA8C5;--b:#C2255C}.c7{--a:#74C0FC;--b:#1864AB}.c8{--a:#D8F5A2;--b:#5C940D}
+.hero{display:flex;gap:14px;background:var(--card);border-radius:20px;padding:12px}
+.hero .th{width:124px;height:200px;flex:none}
+.hero .info{display:flex;flex-direction:column;min-width:0;flex:1}
+.rank1{font-family:var(--display);font-size:76px;line-height:.9;color:var(--hot);letter-spacing:-3px}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;color:var(--hot);background:var(--hot-soft);padding:3px 8px;border-radius:6px;margin:6px 0}
+.cap{font-weight:700;font-size:15px;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acct{font-size:12px;color:var(--sub);margin-top:2px}
+.votes{margin-top:auto;font-size:12px;font-weight:700}
+.votes em{font-style:normal;color:var(--up);margin-left:6px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .n{font-family:var(--display);font-size:28px;width:26px;text-align:center;flex:none}
+.row .th{width:46px;height:62px;border-radius:9px;flex:none}
+.row .th .play{display:none}
+.row .t{flex:1;min-width:0}
+.row .cap{font-size:14px;-webkit-line-clamp:1}
+.row .v{font-size:12px;font-weight:700;color:var(--sub);flex:none;text-align:right}
+.row .v em{display:block;font-style:normal;color:var(--up);font-size:11px}
+.row .v em.dn{color:var(--sub)}
+.nav{height:64px;flex:none;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;position:relative}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--sub);font-weight:500;width:56px}
+.nav div.on{color:var(--ink);font-weight:700}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .add{width:52px;height:52px;border-radius:18px;background:var(--hot);color:#fff;justify-content:center;margin-top:-22px;box-shadow:0 6px 16px rgba(232,23,93,.35)}
+.nav .add svg{width:26px;height:26px;stroke-width:2.6}
+/* 분야 화면 */
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;flex:none}
+.seg span{flex:1;text-align:center;padding:7px 0;border-radius:9px;font-size:13px;font-weight:500;color:var(--sub)}
+.seg span.on{background:var(--ink);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell .th{height:236px}
+.cell .th .play{display:none}
+.badge{position:absolute;left:8px;top:8px;z-index:2;font-family:var(--display);font-size:22px;line-height:1;background:#fff;color:var(--ink);min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center;padding:0 6px}
+.badge.hot{background:var(--hot);color:#fff}
+.cnt{position:absolute;left:8px;bottom:8px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:rgba(20,24,51,.55);padding:3px 8px;border-radius:999px}
+.cell .cap{font-size:13px;margin-top:6px;-webkit-line-clamp:1}
+.back{display:flex;align-items:center;gap:10px}
+.back h1{font-size:20px;font-weight:900;letter-spacing:-.4px}
+/* 재생 화면 */
+.embed{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
+.embed .eh{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#FF8A4C,#E8175D);flex:none}
+.eh b{font-size:13px}.eh small{display:block;font-size:11px;color:var(--sub);font-weight:400}
+.eh .open{margin-left:auto;font-size:12px;font-weight:700;color:#fff;background:#3B5BDB;padding:6px 12px;border-radius:8px}
+.embed .th{height:356px;border-radius:0}
+.embed .ef{padding:10px 12px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+.acts{display:flex;gap:8px;flex:none}
+.act{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;background:var(--card);font-weight:700;font-size:13px}
+.act svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act.pri{background:var(--hot);color:#fff}
+/* 추천 화면 */
+.dim{position:absolute;inset:0;background:rgba(20,24,51,.5);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-radius:24px 24px 0 0;padding:10px 18px 22px;display:flex;flex-direction:column;gap:14px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);align-self:center}
+.sheet h3{font-size:19px;font-weight:900;letter-spacing:-.4px}
+.sheet p{font-size:13px;color:var(--sub);margin-top:2px}
+.link{display:flex;gap:12px;background:var(--card);border-radius:14px;padding:10px;align-items:center}
+.link .th{width:52px;height:70px;border-radius:9px;flex:none}
+.link .th .play{display:none}
+.link small{font-size:11px;color:var(--sub);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbl{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.3px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.cta{height:52px;border-radius:14px;background:var(--hot);color:#fff;font-weight:900;font-size:16px;display:grid;place-items:center}
+.note{font-size:11.5px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+
+<!-- 1. 홈 -->
+<section class="screen" id="s1">
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="top"><div class="logo">핫<b>릴</b></div>
+    <div class="iconbtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div></div>
+  <div class="chips"><span class="chip on">전체</span><span class="chip">먹방</span><span class="chip">뷰티</span><span class="chip">패션</span><span class="chip">여행</span><span class="chip">운동</span></div>
+  <div class="body">
+    <div class="eyebrow"><h2>오늘 가장 뜨거운 릴스</h2><span>12월 2일 18시 기준</span></div>
+    <div class="hero">
+      <div class="th c1"><span class="play"></span></div>
+      <div class="info">
+        <div class="rank1">1</div>
+        <span class="tag">먹방 · 3일째 1위</span>
+        <div class="cap">성수동 두바이 쫀득쿠키 줄 서서 먹어봄</div>
+        <div class="acct">@seongsu.eats</div>
+        <div class="votes">추천 1,284 <em>▲ 312</em></div>
+      </div>
+    </div>
+    <div>
+      <div class="row"><span class="n">2</span><div class="th c2"></div><div class="t"><div class="cap">출근 5분 컷 겨울 쿨톤 메이크업</div><div class="acct">뷰티 · @daily.mua</div></div><div class="v">967<em>▲ 204</em></div></div>
+      <div class="row"><span class="n">3</span><div class="th c3"></div><div class="t"><div class="cap">강아지가 눈 처음 본 날</div><div class="acct">반려동물 · @bori.the.maltese</div></div><div class="v">851<em>▲ 398</em></div></div>
+      <div class="row"><span class="n">4</span><div class="th c4"></div><div class="t"><div class="cap">요즘 다 추는 그 챌린지 원본</div><div class="acct">댄스 · @one.take.crew</div></div><div class="v">702<em class="dn">– 0</em></div></div>
+      <div class="row"><span class="n">5</span><div class="th c5"></div><div class="t"><div class="cap">삿포로 3박 4일 60만원 코스</div><div class="acct">여행 · @trip.note</div></div><div class="v">655<em>▲ 87</em></div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>분야</div>
+    <div class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>보관함</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</div>
+  </div>
+</section>
+
+<!-- 2. 분야 -->
+<section class="screen" id="s2">
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="top"><div class="back"><div class="iconbtn"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></div><h1>먹방</h1></div>
+    <div class="iconbtn"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div></div>
+  <div class="body">
+    <div class="seg"><span>오늘</span><span class="on">이번 주</span><span>이번 달</span></div>
+    <div class="grid">
+      <div class="cell"><div class="th c1"><span class="badge hot">1</span><span class="cnt">추천 1,284</span></div><div class="cap">성수동 두바이 쫀득쿠키 줄 서서 먹어봄</div><div class="acct">@seongsu.eats</div></div>
+      <div class="cell"><div class="th c3"><span class="badge">2</span><span class="cnt">추천 733</span></div><div class="cap">편의점 신상 라면 5종 솔직 후기</div><div class="acct">@cvs.hunter</div></div>
+      <div class="cell"><div class="th c6"><span class="badge">3</span><span class="cnt">추천 590</span></div><div class="cap">엄마표 김장 수육 한 상</div><div class="acct">@home.table</div></div>
+      <div class="cell"><div class="th c8"><span class="badge">4</span><span class="cnt">추천 412</span></div><div class="cap">을지로 노포 골목 3차까지</div><div class="acct">@euljiro.night</div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</div>
+    <div class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>분야</div>
+    <div class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>보관함</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</div>
+  </div>
+</section>
+
+<!-- 3. 재생 -->
+<section class="screen" id="s3">
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="top"><div class="back"><div class="iconbtn"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></div><h1>먹방 1위</h1></div>
+    <div class="iconbtn"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></div></div>
+  <div class="body">
+    <div class="embed">
+      <div class="eh"><span class="av"></span><b>seongsu.eats<small>Instagram 게시물</small></b><span class="open">프로필 보기</span></div>
+      <div class="th c1"><span class="play"></span></div>
+      <div class="ef">Instagram에서 이 게시물 보기 · 좋아요, 댓글은 Instagram에서</div>
+    </div>
+    <div class="acts">
+      <div class="act pri"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>추천 1,284</div>
+      <div class="act"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>보관</div>
+      <div class="act"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M8 7l4-4 4 4"/></svg>공유</div>
+    </div>
+    <div class="eyebrow"><h2>다음 순위</h2><span>먹방 · 이번 주</span></div>
+    <div>
+      <div class="row"><span class="n">2</span><div class="th c3"></div><div class="t"><div class="cap">편의점 신상 라면 5종 솔직 후기</div><div class="acct">@cvs.hunter</div></div><div class="v">733<em>▲ 120</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 추천하기 -->
+<section class="screen" id="s4">
+  <div class="status"><span>9:41</span><i></i></div>
+  <div class="top"><div class="logo">핫<b>릴</b></div><div class="iconbtn"></div></div>
+  <div class="chips"><span class="chip on">전체</span><span class="chip">먹방</span><span class="chip">뷰티</span><span class="chip">패션</span><span class="chip">여행</span></div>
+  <div class="body"><div class="eyebrow"><h2>오늘 가장 뜨거운 릴스</h2><span>12월 2일 18시 기준</span></div>
+    <div class="hero"><div class="th c1"></div><div class="info"><div class="rank1">1</div></div></div></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <span class="grab"></span>
+    <div><h3>이 릴스를 추천할까요?</h3><p>Instagram에서 공유 → 핫릴을 누르면 여기로 옵니다.</p></div>
+    <div class="link"><div class="th c7"></div><div style="min-width:0"><b>눈 오는 날 한강 러닝 10km</b><small>instagram.com/reel/DE4kQ2xPv9a</small><small>@run.with.jay</small></div></div>
+    <div><div class="lbl" style="margin-bottom:8px">분야 선택</div>
+      <div class="pick"><span class="chip">먹방</span><span class="chip">뷰티</span><span class="chip">패션</span><span class="chip">여행</span><span class="chip on">운동</span><span class="chip">반려동물</span><span class="chip">유머</span><span class="chip">댄스</span></div></div>
+    <div class="cta">추천하기</div>
+    <div class="note">추천이 많이 모인 릴스가 순위에 올라갑니다.</div>
+  </div>
+</section>
+
+<script>
+const s = new URLSearchParams(location.search).get('s') || '1';
+document.getElementById('s' + s).classList.add('on');
+</script>
+</body>
+</html>

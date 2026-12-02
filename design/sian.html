@@ -1,0 +1,49 @@
+<title>핫릴 화면 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 앱 화면 4장이 주인공. 설명은 각 화면 아래 짧게. */
+:root{
+  --bg:#F3F4F8; --fg:#141833; --sub:#5E6384; --line:#DADCE8; --hot:#E8175D; --frame:#141833;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0F1226; --fg:#EEF0FA; --sub:#A3A8C6; --line:#2A2F52; --hot:#FF4D85; --frame:#2A2F52; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#0F1226; --fg:#EEF0FA; --sub:#A3A8C6; --line:#2A2F52; --hot:#FF4D85; --frame:#2A2F52; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:-.5px;line-height:1.1}
+h1 b{color:var(--hot);font-weight:400}
+.lead{color:var(--sub);max-width:62ch;margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 20px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:22px;border:5px solid var(--frame)}
+figcaption b{display:block;font-size:15px}
+figcaption span{color:var(--sub);font-size:13.5px}
+.notes{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.notes h2{font-size:16px}
+.notes li{margin-left:18px;color:var(--sub)}
+.notes li strong{color:var(--fg);font-weight:700}
+</style>
+<div class="wrap">
+  <header>
+    <h1>핫<b>릴</b> 화면 시안</h1>
+    <p class="lead">분야별 인기 릴스를 순위로 보여 주는 앱의 대표 화면 4장입니다. 앱 이름, 색, 영상 제목과 숫자는 모두 임시 예시입니다.</p>
+  </header>
+  <div class="shots">
+    <figure><img src="screen-01.png" alt="홈 화면: 전체 순위 1위 카드와 2~5위 목록"><figcaption><b>홈</b><span>전체 순위. 1위는 크게, 2위부터는 목록으로 보여 줍니다.</span></figcaption></figure>
+    <figure><img src="screen-02.png" alt="분야 화면: 먹방 분야 이번 주 순위 격자"><figcaption><b>분야별 순위</b><span>오늘, 이번 주, 이번 달로 바꿔 볼 수 있습니다.</span></figcaption></figure>
+    <figure><img src="screen-03.png" alt="재생 화면: 인스타그램 임베드와 추천, 보관, 공유 버튼"><figcaption><b>재생</b><span>인스타그램 공식 임베드로 재생합니다. 영상을 내려받지 않습니다.</span></figcaption></figure>
+    <figure><img src="screen-04.png" alt="추천 화면: 공유한 릴스의 분야를 골라 추천"><figcaption><b>추천하기</b><span>인스타그램에서 공유한 릴스를 분야를 골라 순위에 올립니다.</span></figcaption></figure>
+  </div>
+  <section class="notes">
+    <h2>확인해 주실 것</h2>
+    <ul>
+      <li><strong>앱 이름</strong> "핫릴"은 임시입니다. 다른 이름이 있으면 알려 주세요.</li>
+      <li><strong>색과 분위기</strong> 밝은 바탕에 자홍색 강조입니다. 어두운 화면을 원하면 바꿉니다.</li>
+      <li><strong>분야 8개</strong> 먹방, 뷰티, 패션, 여행, 운동, 반려동물, 유머, 댄스.</li>
+      <li><strong>앱 아이콘</strong> 아직 없습니다. 주시거나, 제가 시안을 만들 수 있습니다.</li>
+    </ul>
+  </section>
+</div>
